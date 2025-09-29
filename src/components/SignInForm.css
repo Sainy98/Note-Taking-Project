@@ -1,0 +1,52 @@
+.input-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+.input-signin {
+  width: 100%;
+  padding: 18px 10px 10px 10px; /* extra top padding for the label */
+  border-radius: 8px;
+  border: 1px solid #eee;
+  font-size: 1rem;
+  background: transparent;
+  transition: border-color 0.2s;
+}
+.input-signin:focus {
+  border-color: #2268ff;
+  outline: none;
+}
+.input-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  color: #888;
+  font-size: 1rem;
+  padding: 0 4px;
+  transition: 0.2s;
+  pointer-events: none;
+}
+.input-signin:focus + .input-label,
+.input-signin:not(:placeholder-shown) + .input-label {
+  top: -9px;
+  left: 10px;
+  font-size: 0.85rem;
+  color: #2268ff;
+}
+.otp-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #bbb;
+  cursor: pointer;
+}
+.resend-otp {
+  color: #2268ff;
+  text-decoration: underline;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 10px;
+}
