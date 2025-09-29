@@ -14,7 +14,7 @@ function App() {
   // Load notes when user logs in
   useEffect(() => {
     if (token) {
-      fetch("http://localhost:5000/api/notes", {
+      fetch("https://nt-backend-bm5z.onrender.com/api/notes", {
         headers: { Authorization: `Bearer ${token}` },
       })
         .then((res) => res.json())

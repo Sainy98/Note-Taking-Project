@@ -12,7 +12,7 @@ function Dashboard({ onSignOut }) {
 
     // Fetch logged-in user
     axios
-      .get("http://localhost:5000/api/auth/me", {
+      .get("https://nt-backend-bm5z.onrender.com/api/auth/me", {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setUser(res.data.user))
@@ -20,7 +20,7 @@ function Dashboard({ onSignOut }) {
 
     // Fetch user's notes
     axios
-      .get("http://localhost:5000/api/notes", {
+      .get("https://nt-backend-bm5z.onrender.com/api/notes", {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setNotes(res.data.notes))
@@ -31,7 +31,7 @@ function Dashboard({ onSignOut }) {
   const handleDeleteNote = (id) => {
     const token = localStorage.getItem("token");
     axios
-      .delete(`http://localhost:5000/api/notes/${id}`, {
+      .delete(`https://nt-backend-bm5z.onrender.com//api/notes/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then(() => setNotes(notes.filter((note) => note._id !== id)))
@@ -46,7 +46,7 @@ function Dashboard({ onSignOut }) {
 
     axios
       .post(
-        "http://localhost:5000/api/notes",
+        "https://nt-backend-bm5z.onrender.com/api/notes",
         { text },
         { headers: { Authorization: `Bearer ${token}` } }
       )

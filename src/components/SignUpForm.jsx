@@ -24,7 +24,7 @@ function SignUpForm() {
   // send OTP
   const sendOtp = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/send-otp", {
+      const res = await axios.post("https://nt-backend-bm5z.onrender.com/api/auth/send-otp", {
         email: formData.email,
       });
       setShowOtp(true);
@@ -39,7 +39,7 @@ function SignUpForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/verify-otp", {
+      const res = await axios.post("https://nt-backend-bm5z.onrender.com/api/auth/verify-otp", {
         name: formData.name,
         dob: formData.dob,
         email: formData.email,
