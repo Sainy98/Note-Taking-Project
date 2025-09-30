@@ -28,7 +28,7 @@ function App() {
     const text = prompt("Enter note:");
     if (!text) return;
 
-    const res = await fetch("http://localhost:5000/api/notes", {
+    const res = await fetch("https://nt-backend-bm5z.onrender.com/api/notes", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -45,7 +45,7 @@ function App() {
 
   // Delete note
   const handleDeleteNote = async (id) => {
-    const res = await fetch(`http://localhost:5000/api/notes/${id}`, {
+    const res = await fetch(`https://nt-backend-bm5z.onrender.com/api/notes/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });

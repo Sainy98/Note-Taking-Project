@@ -22,9 +22,12 @@ function SignInForm() {
       });
       setShowOtp(true);
       setMessage(res.data.message);
+       alert("✅ " + res.data.message);
       startTimer(60); // 60s cooldown for resend
     } catch (err) {
-      setMessage(err.response?.data?.message || "Error sending OTP");
+      const errorMsg = err.response?.data?.message || "Error sending OTP";
+    setMessage(errorMsg);
+    alert("❌ " + errorMsg); // <-- show alert popup if error
     }
   };
 

@@ -29,9 +29,12 @@ function SignUpForm() {
       });
       setShowOtp(true);
       setMessage(res.data.message);
+       alert("✅ " + res.data.message); // <-- show alert popup
       startTimer(60); // start 60 sec cooldown
     } catch (err) {
-      setMessage(err.response?.data?.message || "Error sending OTP");
+      const errorMsg = err.response?.data?.message || "Error sending OTP";
+      setMessage(errorMsg);
+      alert("❌ " + errorMsg); // <-- show alert popup if error
     }
   };
 
